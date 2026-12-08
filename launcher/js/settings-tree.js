@@ -97,6 +97,8 @@
                         (APL.wallpapers ? APL.wallpapers.list() : []).map(function (w) { return [w.id, w.name]; }),
                         APL.t("Behind every app, instead of their pictures: a drawn backdrop, your own pictures (added with install-via-vetro.py --backdrops) or a colour gradient."),
                         function () { APL.sys.setPref("shelfArt", "wall"); if (APL.restyleArt) APL.restyleArt(); }),
+                    action(APL.t("Search Wallpapers"), function () { if (APL.wallSearch) APL.wallSearch.open(); },
+                        APL.t("Search pictures on Wikimedia Commons and use one as the wallpaper."), "search"),
                     menu(APL.t("Online Services"), "globe", [
                         info(APL.t("TMDB Key"), function () { return APL.live && APL.live.keys().tmdb ? APL.t("Configured") : APL.t("Missing"); },
                             APL.t("Films and series in What's Popular. Set it in APL Launcher Setup.")),

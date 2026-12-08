@@ -631,7 +631,9 @@
     "use strict";
 
     var APL = global.APL = global.APL || {};
-    var PICTURES = [["dusk", "Dusk"], ["linen", "Linen"], ["forest", "Forest"], ["night", "Night"]];
+    var PICTURES = [["dusk", "Dusk"], ["linen", "Linen"], ["forest", "Forest"], ["night", "Night"],
+                    ["school", "School of Fish"], ["aquarium", "Aquarium"], ["shark", "Shark"], ["koi-pond", "Koi Pond"],
+                    ["koi", "Koi"], ["koi-moon", "White Koi"]];
     var GRADIENTS = [
         ["blue", "Blue Gradient", ["#2a5cb8", "#0b1a3d"]],
         ["sunset", "Sunset Gradient", ["#f0965a", "#8e3b74", "#221338"]],
@@ -654,6 +656,8 @@
                 if (b.id && b.file) out.push({ id: "pic:" + String(b.id), name: String(b.name || b.id), url: String(b.file) });
             }
         }
+        var web = APL.sys && APL.sys.pref("shelfWallWeb");
+        if (web && web.url) out.push({ id: "web", name: t("From the Internet"), url: web.url });
         for (i = 0; i < GRADIENTS.length; i++) {
             out.push({ id: "grad:" + GRADIENTS[i][0], name: t(GRADIENTS[i][1]), stops: GRADIENTS[i][2],
                        css: "linear-gradient(180deg, " + GRADIENTS[i][2].join(", ") + ")" });

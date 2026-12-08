@@ -443,6 +443,12 @@
         sys.setDefault("bootCleanup", false);     // Samsung's own apps at power-on
         sys.setDefault("alexaBridge", false);
         sys.setDefault("catchHome", true);       // Home opens APL Launcher (KeyService.kt), where the device keeps its own launcher
+        /* Under 1.6 GB of RAM (small projectors and sticks): lighter defaults, still changeable in Settings */
+        if (B.memory && (json(B.memory(), {}).total || 4e9) < 1.6e9) {
+            sys.setDefault("trailers", false);
+            sys.setDefault("liveShelf", false);
+            sys.setDefault("screensaverStyle", "dark");
+        }
     }
 
     sys.audio = {
@@ -696,7 +702,7 @@
         updateNotice: function (v) {
             APL.alert({
                 title: T("APL Launcher {v} is available", { v: v.version }),
-                message: T("To install it: in the Downloader app, type the code 9890834, then install. Or run APL Launcher Setup again on your PC. Your settings are kept."),
+                message: T("Download it from github.com/WriesArtz/PearTV."),
                 buttons: [{ label: T("OK") }]
             });
         },
