@@ -790,6 +790,7 @@
         var tile = document.createElement("div");
         tile.className = "tile";
         tile.dataset.row = row;
+        tile.dataset.id = app.id;
 
         var card = document.createElement("div");
         card.className = "tile__card";

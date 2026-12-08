@@ -664,18 +664,33 @@
         });
         return wn;
     }
+    /* The first tile of the dock shows the latest from every app, newest first */
+    function recent() {
+        var all = [], wnx = watchNext();
+        Object.keys(wnx).forEach(function (k) { all = all.concat(wnx[k]); });
+        return all.sort(function (a, b) { return (b.last || 0) - (a.last || 0); });
+    }
+    function isFirstTile(id) {
+        var first = document.querySelector("#row0 > *");
+        return !!first && first.dataset.id === id;
+    }
+    function appName(id) {
+        var a = ((APL.allApps && APL.allApps()) || []).filter(function (x) { return x.id === id; })[0];
+        return a ? a.name : "";
+    }
     function watchNextCards(id) {
         var app = ((APL.allApps && APL.allApps()) || []).filter(function (a) { return a.id === id; })[0] || {};
-        return (watchNext()[id] || []).slice(0, 6).map(function (r) {      // the row slides past two (widgets.js)
+        var rows = isFirstTile(id) ? recent() : (watchNext()[id] || []);
+        return rows.slice(0, 6).map(function (r) {      // the row slides past two (widgets.js)
             var ep = r.season && r.number ? "S" + r.season + " E" + r.number : r.number ? "E" + r.number : "";
             var started = r.duration > 0 && r.position > 0;
             var left = started ? T("{n} min left", { n: Math.max(1, Math.round((r.duration - r.position) / 60000)) }) : "";
             // Not started yet: the next episode (Nuvio writes it as "continue" too, at 0)
             return { kind: "video", label: r.kind === 1 || !started ? T("Up Next") : T("Continue Watching"), title: String(r.title),
-                     sub: [ep, r.episode, left].filter(Boolean).join(" · "),
+                     sub: [r.pkg !== id && appName(r.pkg), ep, r.episode, left].filter(Boolean).join(" · "),
                      image: r.image || app.bg || app.tile || "", appArt: !r.image,
                      progress: started ? Math.min(1, r.position / r.duration) : undefined,
-                     launch: { key: "watchNext", value: String(r.id) } };
+                     launch: { key: "watchNext", value: r.pkg + "|" + r.id } };
         });
     }
     listen("listings", function () { wnAt = 0; });          // Android's answer: read again at the next focus
@@ -689,14 +704,21 @@
         launch: function (id, params) {
             var key = Object.keys(params || {})[0];
             // A Watch Next card: the program's own link, inside its app (WatchNext.open)
-            if (key === "watchNext") return B.openWatchNext && B.openWatchNext(String(id), String(params[key])) ? Promise.resolve() : fail(T("Can't launch the app"));
+            if (key === "watchNext") {
+                var part = String(params[key]).split("|"), pkg = part[0];
+                if (B.openWatchNext && B.openWatchNext(pkg, part[1])) return Promise.resolve();
+                // Another app's card (first tile of the dock) without a link: open that app, not the tile's
+                var other = pkg !== String(id) && ((APL.allApps && APL.allApps()) || []).filter(function (a) { return a.id === pkg; })[0];
+                if (other) { APL.openApp(other); return Promise.resolve(); }
+                return fail(T("Can't launch the app"));
+            }
             if (!key || !B.launchWith) return fail(T("Can't launch the app"));
             return B.launchWith(String(id), key, String(params[key])) ? Promise.resolve() : fail(T("Can't launch the app"));
         },
         packages: { setPackageInfoEventListener: function (l) { pkgListener = l; } },
         /* widgets.js: the cards of an app that has rows in Android TV's Watch Next */
         cardsReader: function (id) {
-            return watchNext()[id] ? function () { wnAt = 0; return Promise.resolve(watchNextCards(id)); } : null;
+            return watchNext()[id] || (isFirstTile(id) && recent().length) ? function () { wnAt = 0; return Promise.resolve(watchNextCards(id)); } : null;
         },
         /* A new version is out (updater.js, once per version): how to get it on Android */
         updateNotice: function (v) {

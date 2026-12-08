@@ -6,6 +6,7 @@
  "scripts": [
   "js/diag.js",
   "js/webos.js",
+  "js/lang-es.js",
   "js/lang-fr.js",
   "js/lang-ms.js",
   "js/lang-pl.js",

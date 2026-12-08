@@ -20,7 +20,7 @@
     "use strict";
 
     var APL = global.APL = global.APL || {};
-    var TABLES = { fr: global.APL_LANG_FR || {}, ms: global.APL_LANG_MS || {}, pl: global.APL_LANG_PL || {}, tr: global.APL_LANG_TR || {}, pt: global.APL_LANG_PT || {} };
+    var TABLES = { es: global.APL_LANG_ES || {}, fr: global.APL_LANG_FR || {}, ms: global.APL_LANG_MS || {}, pl: global.APL_LANG_PL || {}, tr: global.APL_LANG_TR || {}, pt: global.APL_LANG_PT || {} };
 
     /* The choice saved in Settings (screen-wide, not per profile): "auto", "en", "fr", "ms", "pl", "tr" or "pt". */
     function saved() {
@@ -28,6 +28,7 @@
     }
     function screenLanguage() {
         var l = String((global.navigator && (global.navigator.language || global.navigator.userLanguage)) || "en").toLowerCase();
+        if (l.indexOf("es") === 0) return "es";
         if (l.indexOf("fr") === 0) return "fr";
         if (l.indexOf("ms") === 0) return "ms";               // not "ml": that is Malayalam
         if (l.indexOf("pl") === 0) return "pl";
@@ -52,7 +53,7 @@
 
     APL.t = t;
     APL.lang = lang;                                // "en", "fr", "ms", "pl", "tr" or "pt"
-    APL.locale = lang === "fr" ? "fr-FR" : lang === "ms" ? "ms-MY" : lang === "pl" ? "pl-PL" : lang === "tr" ? "tr-TR" : lang === "pt" ? "pt-BR" : "en-US"; // for dates, sorting and TMDB
+    APL.locale = lang === "es" ? "es-MX" : lang === "fr" ? "fr-FR" : lang === "ms" ? "ms-MY" : lang === "pl" ? "pl-PL" : lang === "tr" ? "tr-TR" : lang === "pt" ? "pt-BR" : "en-US"; // for dates, sorting and TMDB
     /* The language of the films' descriptions, logos and trailers (TMDB): the screen's own, even where the interface
        has no translation in it (an Italian screen: Italian summaries, under English menus; #56). A language picked
        in Settings wins. */
