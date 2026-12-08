@@ -49,9 +49,9 @@
         autoArt: true,              // logos, backgrounds and content found automatically (App Store, TMDB)
         appsPerRow: 6,              // dock and grid: 5, 6 or 7 (launcher.js sizes())
         searchHidden: false,        // Search also finds the hidden apps (search.js)
-        shelfArt: "sheets",         // Top Shelf of apps without artwork: "sheets" | "logo" | "wall" | "black" (genart.js, launcher.js)
+        shelfArt: "wall",         // Top Shelf of apps without artwork: "sheets" | "logo" | "wall" | "black" (genart.js, launcher.js)
         shelfWallWeb: null,         // the picture chosen in Search Wallpapers (wallsearch.js): { url }
-        shelfWall: "pic:dusk",      //   with "wall": the wallpaper behind every app (genart.js APL.wallpapers)
+        shelfWall: "pic:koi-pond",      //   with "wall": the wallpaper behind every app (genart.js APL.wallpapers)
         smartHubTileSet: false,     // the Smart Hub tile was hidden once in this profile (it starts hidden)
         hubShelf: true,             // Top Shelf: the apps' own Smart Hub rows first (liveshelf.js)
         liveShelf: true,            //   then the content of the moment (TMDB / YouTube…), then shelfArt
@@ -72,7 +72,7 @@
         homeAppSaved: null,         // { home, autostart } before "Start on APL Launcher", put back when it is turned off
         idleClose: true,            // an app left in the background for 10 min is closed (overlay/IdleApps.cs)
         pauseKey: "controlcenter",  // ⏯ in an app: "controlcenter" | "playpause", the app's own (overlay/Program.cs)
-        language: "auto"            // "auto" (screen language) | "en" | "fr" | "ms" | "pl" | "tr" | "pt": read at start-up by i18n.js
+        language: "es"            // "auto" (screen language) | "en" | "fr" | "ms" | "pl" | "tr" | "pt": read at start-up by i18n.js
     };
     /* OLED panels, told by the model the screen reports: the S8x / S9x TVs from 2022 on, whatever the
        region letters (QE55S95BATXXU, QN65S90FAEXZA, KQ65SD95AFXKR…), and the Odyssey OLED monitors with

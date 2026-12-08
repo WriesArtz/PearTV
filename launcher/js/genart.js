@@ -641,7 +641,7 @@
         ["purple", "Purple Gradient", ["#7a4fc4", "#1c1238"]],
         ["graphite", "Graphite Gradient", ["#4a4a52", "#121215"]]
     ];
-    var DEFAULT = "pic:dusk";
+    var DEFAULT = "pic:koi-pond";
 
     function t(s) { return APL.t ? APL.t(s) : s; }
 

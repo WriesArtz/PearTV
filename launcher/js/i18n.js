@@ -38,7 +38,8 @@
     }
 
     var choice = saved();
-    var lang = choice === "en" || TABLES[choice] ? choice : screenLanguage();
+    /* PearTV: Spanish until a language is picked; "Automatic" follows the screen */
+    var lang = choice === "en" || TABLES[choice] ? choice : choice === "auto" ? screenLanguage() : "es";
     var table = TABLES[lang] || {};
 
     function t(text, vars) {
@@ -60,7 +61,7 @@
     (function () {
         var nav = String((global.navigator && (global.navigator.language || global.navigator.userLanguage)) || "").replace("_", "-");
         var m = /^([a-z]{2})(?:-([a-z]{2}))?/i.exec(nav);
-        if ((choice && choice !== "auto") || !m) { APL.contentLocale = APL.locale; APL.contentLang = lang; return; }
+        if (choice !== "auto" || !m) { APL.contentLocale = APL.locale; APL.contentLang = lang; return; }
         var two = m[1].toLowerCase();
         APL.contentLang = two;
         APL.contentLocale = two + "-" + (m[2] ? m[2].toUpperCase() : two === "en" ? "US" : two.toUpperCase());
