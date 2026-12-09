@@ -586,7 +586,7 @@
 
     /* Blurred background, like on tvOS: the picture is drawn once into a tiny canvas that the screen
        stretches. No blur is recomputed while navigating. */
-    var blur = null, blurToken = 0;
+    var blur = null, blurToken = 0, head = null;
     /* The dock, the clock pill and the Control Center are glass cut from the picture behind them (glass.js).
        With the cards up, the picture on screen is the cards' own blurred one, not the Top Shelf's: the glass
        is given that picture, then the Top Shelf's back when the cards go. It kept the app before's picture
@@ -606,6 +606,14 @@
     var LG = !!(APL.platform && APL.platform.directGlass), blurredAt = 0;
     var blurShown = "";          /* the picture the cards' blur shows now, for the glass */
     function paintBlur(src, soft) {
+        /* PearTV: behind the cards, the launcher's own wallpaper, not the blurred picture of the first card */
+        var wall = APL.wallpapers && APL.wallpapers.current(), bg = blur.parentNode;
+        if (wall) {
+            bg.style.background = wall.url ? "#000 center / cover no-repeat url('" + wall.url + "')" : wall.css;
+            blurShown = wall.url || "";
+            if (root && root.classList.contains("is-on")) glassFollow(blurShown);
+            return;
+        }
         var token = ++blurToken;
         blur.style.opacity = "0";
         blurShown = "";
@@ -642,7 +650,9 @@
         blur.width = 192; blur.height = 108;
         back.appendChild(blur);
         row = el("div", "wdg__row");
+        head = el("div", "wdg__head");      // one heading, fixed at the top, instead of one over every card
         root.appendChild(back);
+        root.appendChild(head);
         root.appendChild(row);
         // Below the clock and the dock, above the Top Shelf picture and its gradient
         var scrim = document.querySelector(".scrim");
@@ -675,6 +685,7 @@
         row.innerHTML = "";
         row._cards = cards;
         cards.forEach(addCard);
+        head.textContent = cards.length ? cards[0].label : "";
         var video = cards.filter(function (c) { return c.kind === "video" && c.image; })[0];
         // A blurred logo shows nothing: for a channel, the colours of the app's background
         paintBlur(video ? video.image : (shownApp && shownApp.bg) || (cards[0] && cards[0].image), !video);

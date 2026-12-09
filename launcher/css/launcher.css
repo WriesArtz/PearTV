@@ -1237,6 +1237,11 @@ html, body {
 .wdg__bg { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(120deg, #20409a 0%, #1476a8 55%, #0f8f96 100%); }
 .wdg__blur { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 240ms ease; }
 .wdg__row { position: absolute; left: 90px; top: 96px; display: flex; gap: 44px; transition: transform 320ms var(--spring, ease); will-change: transform; }
+.wdg__blur { display: none; }
+.wdg__bg::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.16) 45%, rgba(0,0,0,0.5) 100%); }
+.wdg__head { position: absolute; left: 90px; top: 96px; height: 58px; font-size: 28px; font-weight: 600; color: rgba(255, 255, 255, 0.9); text-shadow: 0 1px 8px rgba(0,0,0,0.5); }
+.wdg__item .wdg__heading { visibility: hidden; }
 .wdg__heading { height: 58px; font-size: 28px; font-weight: 600; color: rgba(255, 255, 255, 0.82); }
 .wdg__item.is-out .wdg__heading { opacity: 0; }      /* a card cut by the screen's edge: no heading under the clock (widgets.js markOut) */
 .wdg__heading { transition: opacity 200ms ease; }
